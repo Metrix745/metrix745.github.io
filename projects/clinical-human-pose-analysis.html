@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A human pose analysis pipeline at MedStar Health's Innovation in Motion Laboratory, preparing multiple camera views for Pose2Sim and clinical movement research." />
+    <title>Human Pose Analysis Pipeline for Clinical Settings | Nicholas Harrell</title>
+    <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/media.css" />
+    <link rel="stylesheet" href="../css/project.css" />
+  </head>
+  <body class="project-page">
+    <header class="project-header">
+      <div class="container">
+        <div class="header-nav">
+          <a href="../index.html#home" class="logo">N<span>.</span>Harrell</a>
+          <nav aria-label="Main navigation">
+            <ul class="project-nav">
+              <li><a href="../index.html#projects">Research</a></li>
+              <li><a href="../index.html#other-projects">Other Projects</a></li>
+              <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="container project-detail">
+      <a class="project-back" href="../index.html#projects">&larr; Back to research projects</a>
+      <article>
+        <p class="project-category">Computer Vision &middot; Human Pose Estimation</p>
+        <h1>Human Pose Analysis Pipeline for Clinical Settings</h1>
+        <p class="project-summary">Preparing video from multiple camera perspectives for three-dimensional human pose estimation and clinical movement analysis.</p>
+        <p class="project-context">December 2025&ndash;May 2026 &middot; Innovation in Motion Laboratory, MedStar Health &middot; Baltimore, Maryland</p>
+        <section>
+          <h2>Research overview</h2>
+          <p>I developed a workflow that uses OpenCV to process video from multiple perspectives and supports three-dimensional human pose estimation with Pose2Sim for clinical assessment. The work connects camera calibration and video preparation with the reconstruction of human movement.</p>
+        </section>
+        <section>
+          <h2>Preparing recordings for analysis</h2>
+          <p>The processing code extracts frames from intrinsic and extrinsic calibration recordings and organizes camera recordings into trial folders. Intrinsic calibration describes a camera's imaging properties; extrinsic calibration describes its placement relative to the scene and other cameras. Preparing both is an important part of interpreting multiple views together.</p>
+          <ol class="project-list">
+            <li>Collect calibration recordings and movement trials from the camera perspectives.</li>
+            <li>Use OpenCV to extract calibration images at regular time intervals.</li>
+            <li>Pair matching recordings from the camera folders and organize them by trial.</li>
+            <li>Prepare the recordings and configuration for the Pose2Sim analysis workflow.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>Connecting video to human pose</h2>
+          <p>The project uses Pose2Sim as the framework for three-dimensional pose estimation. My work focused on the preparation pipeline that makes the recordings usable for that analysis, bringing together video handling, calibration inputs, and a consistent structure for the trials.</p>
+        </section>
+        <section>
+          <h2>Research contribution</h2>
+          <p>This work developed my experience applying computer vision to movement research in a clinical setting. It emphasized the importance of camera calibration and organized inputs when moving from video recordings to interpretable human-motion data.</p>
+        </section>
+        <div class="project-actions">
+          <a class="btn" href="../index.html#projects">Research projects</a>
+          <a class="btn btn-white" href="../index.html#contact">Contact</a>
+        </div>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row footer-copyright">
+        <p>&copy; Nicholas Harrell</p>
+      </div>
+    </footer>
+  </body>
+</html>

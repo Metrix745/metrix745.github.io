@@ -420,9 +420,61 @@ h5 {
 }
 
 .projects-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 51rem));
+  gap: 2.4rem;
   justify-content: center;
+}
+
+.projects-other {
+  background-color: var(--white-color);
+}
+
+.project-box.project-box-text {
+  min-height: 28rem;
+  max-height: none;
+  border: 1px solid var(--gray-color-3);
+  background-color: var(--white-color);
+}
+
+.project-box.project-box-text a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2rem;
+  width: 100%;
+  height: 100%;
+  padding: 3rem;
+  color: var(--main-text-color);
+}
+
+.project-box-text a:hover,
+.project-box-text a:focus-visible {
+  background-color: var(--gray-color-3);
+}
+
+.project-box-text h3 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.project-box-text p {
+  color: var(--gray-text-color);
+  font-size: 1.5rem;
+  line-height: 1.7;
+}
+
+.project-card-category,
+.project-card-link {
+  color: var(--secondary-accent);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.project-card-category {
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
 }
 
 .project-box {
