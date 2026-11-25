@@ -106,6 +106,14 @@
   margin: 2rem 0;
 }
 
+.project-video {
+  display: block;
+  max-width: 100%;
+  max-height: 54rem;
+  margin: 0 auto;
+  background: #000;
+}
+
 .project-audio-credits {
   font-size: 1.3rem;
   color: var(--gray-text-color);
