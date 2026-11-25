@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Research at Virginia Tech's AIRFlowS Lab on atmospheric microplastics, combining NOAA HYSPLIT back trajectories, microscopy, and Raman spectroscopy." />
-    <title>Atmospheric Transmission of Microplastics | Nicholas Harrell</title>
+    <meta name="description" content="Virginia Tech research using HYSPLIT forward trajectories to study possible transport of microplastics from U.S. landfills and identify areas for deposition sampling." />
+    <title>Transmission and Deposition of Atmospheric Microplastics | Nicholas Harrell</title>
     <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon" />
     <link rel="stylesheet" href="../css/main.css" />
     <link rel="stylesheet" href="../css/media.css" />
@@ -29,24 +29,52 @@
       <a class="project-back" href="../index.html#projects">&larr; Back to research projects</a>
       <article>
         <p class="project-category">Environmental Research &middot; Atmospheric Modeling</p>
-        <h1>Atmospheric Transmission of Microplastics</h1>
-        <p class="project-summary">Investigating the transport and deposition of airborne microplastics by connecting atmospheric trajectories with analysis of collected samples.</p>
-        <p class="project-context">May&ndash;July 2022 &middot; AIRFlowS Lab, Virginia Tech &middot; Blacksburg, Virginia</p>
+        <h1>Transmission and Deposition of Atmospheric Microplastics</h1>
+        <p class="project-summary">Investigating where microplastics emitted from landfills could travel through the atmosphere, using forward trajectories to identify possible areas of deposition.</p>
+        <p class="project-context">Summer 2022 &middot; AIRFlowS Lab, Virginia Tech &middot; Advised by Dr. Hosein Foroutan</p>
+        <figure class="project-figure">
+          <img src="../img/works/microplastics-national-summer.png" alt="HYSPLIT summer trajectory-frequency map showing modeled transport footprints around landfill sites across the United States" />
+          <figcaption>Saved summer-run HYSPLIT output across the selected U.S. landfill sites. Colors show modeled trajectory frequency, rather than measured microplastic concentration.</figcaption>
+        </figure>
         <section>
-          <h2>Research overview</h2>
-          <p>This work focused on the emission and deposition of atmospheric microplastics. It combined computational modeling of air movement with laboratory analysis to investigate possible origins of the particles found in collected samples.</p>
+          <h2>Research question</h2>
+          <p>Landfills are a potential source of airborne microplastics. This preliminary study asked where air moving away from major landfill sites could carry emitted particles, and which nearby areas would be useful priorities for future sampling.</p>
+          <p>My summer symposium poster, <cite>Tracking Emitted Microplastics from City Landfills Using Atmospheric Forward Trajectory Models</cite>, documents the modeling study. It uses forward trajectories starting at landfill locations to explore possible transport pathways and compare winter and summer conditions.</p>
         </section>
         <section>
-          <h2>Tracing possible origins</h2>
-          <p>I developed atmospheric back trajectories using NOAA HYSPLIT. These trajectories trace the modeled movement of air backward in time, providing a way to investigate where air reaching a sampling location may have traveled. The goal was to identify possible source regions for the sampled microplastics.</p>
+          <h2>Selecting landfill sites</h2>
+          <p>The study used the Landfill Methane Outreach Program database to select ten large U.S. landfill sites. The selection considered operating status, current landfill area, and waste in place as indicators relevant to investigating potential emission sources.</p>
+          <p>Regional comparisons focused on Texas, California, and Florida. These included McCarty Road, McCommas Bluff, and DFW Recycling &amp; Disposal Facility in Texas; Sunshine Canyon and West Miramar in California; and Orange County and Monarch Hill in Florida.</p>
         </section>
         <section>
-          <h2>Analyzing deposited particles</h2>
-          <p>I analyzed collected samples using electron microscopy to examine plastic deposition levels and used Raman spectroscopy to investigate sample composition and identify microplastics. The trajectory work and sample analysis addressed complementary questions: how particles might have arrived and what was present in the deposited material.</p>
+          <h2>Modeling atmospheric transport</h2>
+          <p>I used NOAA's Hybrid Single-Particle Lagrangian Integrated Trajectory model (HYSPLIT) to investigate forward air trajectories from the selected landfill sites. The poster records Global Forecast System meteorological data at 0.25-degree resolution, release heights of 200&ndash;1,000 meters above ground, and six-hour model runs.</p>
+          <p>A settling velocity of 1.7 centimeters per second for fibrous particles informed the study's estimated deposition window. Winter and summer comparisons used December 21, 2021 and June 20, 2022. The saved frequency maps label an averaging range of 0&ndash;1,000 meters.</p>
+          <ol class="project-list">
+            <li>Select candidate landfill sources using the database attributes.</li>
+            <li>Run forward trajectories under the selected seasonal meteorological conditions.</li>
+            <li>Examine trajectory-frequency footprints and overlap between nearby sites.</li>
+            <li>Identify candidate hot zones for subsequent deposition sampling.</li>
+          </ol>
         </section>
         <section>
-          <h2>Research contribution</h2>
-          <p>The project gave me experience connecting computational models with physical measurements. It required interpreting atmospheric transport alongside microscopy and spectroscopic observations, while treating modeled trajectories as evidence of possible origins.</p>
+          <h2>Regional patterns and findings</h2>
+          <p>The poster identifies areas within roughly 20 kilometers of a source as the highest-priority locations in the modeled footprints, with potential transport extending to about 170 kilometers. These distances summarize the study's modeled scenarios; they are not field measurements of deposited plastic.</p>
+          <p>Dallas stood out because of the proximity of major landfill sites. Within the study's six-hour window, the poster reports overlapping trajectories between the DFW and McCommas sites. This overlap motivated attention to areas potentially influenced by more than one source.</p>
+          <figure class="project-figure">
+            <img src="../img/works/microplastics-texas-summer.png" alt="Texas summer HYSPLIT frequency map showing a northern transport footprint near Dallas and a separate southern footprint near Houston" loading="lazy" />
+            <figcaption>Texas summer-run frequency output. The northern and southern footprints illustrate the regional transport patterns examined in the study.</figcaption>
+          </figure>
+        </section>
+        <section>
+          <h2>Connecting transport with deposition</h2>
+          <p>The trajectory analysis identifies possible pathways and sampling priorities. Quantifying deposited microplastics requires additional evidence about emission rates, particle properties, and deposition processes.</p>
+          <p>The poster proposes collecting samples in the identified hot zones and using HYSPLIT's dispersion model to represent particles with specified masses and settling velocities. These steps would connect the preliminary transport analysis with estimates and measurements of deposition.</p>
+        </section>
+        <section>
+          <h2>Research materials and acknowledgments</h2>
+          <p>The content and figures on this page come from the 2022 symposium poster and the saved HYSPLIT outputs in the VT project folder. The study acknowledges guidance from Ali Hossein Mardi, Noora AlAmiri, and Charbel Harb, the Virginia Tech Data Science Program, and support in part from NSF grant 1922516.</p>
+          <p><a href="../documents/microplastics-poster.pdf">Read the original research poster (PDF)</a></p>
         </section>
         <div class="project-actions">
           <a class="btn" href="../index.html#projects">Research projects</a>
