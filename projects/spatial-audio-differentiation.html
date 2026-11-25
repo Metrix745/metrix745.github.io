@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Spatial Audio Differentiation: exploring machine learning for separating directional audio cues from noisy environments." />
+    <meta name="description" content="CMSC499 research on separating, classifying, and localizing overlapping sounds using ESC-50, CIPIC spatial audio, and a multi-task PyTorch model." />
     <title>Spatial Audio Differentiation | Nicholas Harrell</title>
     <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon" />
     <link rel="stylesheet" href="../css/main.css" />
@@ -27,24 +27,123 @@
     <main class="container project-detail">
       <a class="project-back" href="../index.html#projects">&larr; Back to all projects</a>
       <article>
-        <p class="project-category">Audio Processing</p>
+        <p class="project-category">Audio Processing &middot; Machine Learning &middot; Accessibility</p>
         <h1>Spatial Audio Differentiation</h1>
-        <p class="project-summary">Exploring how machine learning can separate directional audio cues from a noisy environment.</p>
+        <p class="project-summary">Separating directional audio cues from a noisy environment: a multi-task learning project that explores what a sound is, where it comes from, and how to recover it from overlapping audio.</p>
+        <p class="project-context">CMSC499 research project &middot; Nicholas Harrell &middot; Advised by Dr. Gokhale</p>
         <figure class="project-figure">
           <img src="../img/works/birdsSignal.png" alt="Audio signal visualization of a chirping bird" />
-          <figcaption>A bird sound signal, one of the audio visualizations featured in the project.</figcaption>
+          <figcaption>A bird sound signal. Chirping birds are one of the six environmental sound classes used in the project.</figcaption>
         </figure>
         <section>
-          <h2>Project overview</h2>
-          <p>Real-world recordings often contain several sounds at once. A useful audio system needs to distinguish a sound of interest from surrounding noise while retaining the cues that help identify its direction. This project explores that problem at the intersection of audio processing and machine learning.</p>
+          <h2>Making audio cues more accessible</h2>
+          <p>Sounds in virtual environments communicate events, direction, and urgency. For players with hearing impairments, those cues may be difficult to access. This project investigates an external audio-processing system that could eventually translate important sounds into directional haptic feedback.</p>
+          <p>The research prototype brings together three tasks: source separation to reconstruct individual sounds from a mixture, classification to identify each sound, and localization to predict its direction. Real-time processing and integration with haptic motors were proposed next steps.</p>
         </section>
         <section>
-          <h2>Approach</h2>
-          <p>The work investigates a convolutional neural network for separating directional audio cues. Signal processing and audio feature extraction provide ways to represent sound for analysis, while the learning component addresses patterns that are difficult to isolate with simple rules alone.</p>
+          <h2>Building a spatial audio dataset</h2>
+          <p>The project combines environmental recordings from <a href="https://github.com/karolpiczak/ESC-50">ESC-50</a> with head-related impulse responses (HRIRs) from the <a href="https://github.com/amini-allight/cipic-hrtf-database">CIPIC database</a>. These responses model how sound arriving from a particular direction reaches the left and right ears, allowing a mono recording to be converted into directional stereo audio.</p>
+          <ol class="project-list">
+            <li>Select three recordings from six sound classes: car horns, cats, chirping birds, dogs, fireworks, and footsteps.</li>
+            <li>Assign each recording a random direction: left, right, front, or back.</li>
+            <li>Convolve each recording with the corresponding left-ear and right-ear HRIRs to produce a spatialized source.</li>
+            <li>Combine the sources into a five-second stereo mixture at 44.1 kHz, saving the individual source audio, sound labels, and direction labels for training and evaluation.</li>
+          </ol>
+          <figure class="project-figure">
+            <img src="../img/works/cipic-directions.png" alt="CIPIC interaural-polar coordinate diagram showing sound directions relative to the listener's head" loading="lazy" />
+            <figcaption>The CIPIC interaural-polar coordinate system used to describe sound direction. Figure from the CIPIC documentation, included in the CMSC499 literature review.</figcaption>
+          </figure>
+        </section>
+        <section aria-labelledby="audio-sample-title">
+          <h2 id="audio-sample-title">Listen to a generated audio sample</h2>
+          <p>This stereo mixture was produced by the project's spatialization pipeline as an input for model evaluation. Use headphones to hear the spatial cues.</p>
+          <figure class="project-figure">
+            <figcaption id="audio-sample-label">Generated test mixture 16 &middot; 5 seconds &middot; Stereo &middot; Left and right sources</figcaption>
+            <audio class="project-audio" controls preload="metadata" aria-labelledby="audio-sample-label" aria-describedby="audio-sample-description">
+              <source src="../audio/spatial-audio/mixture-16.wav" type="audio/wav" />
+              Your browser does not support embedded audio. <a href="../audio/spatial-audio/mixture-16.wav">Download the WAV sample</a>.
+            </audio>
+            <p id="audio-sample-description">Source labels from the sample metadata: fireworks and a cat on the left, and a dog on the right.</p>
+            <p><a href="../audio/spatial-audio/mixture-16.wav" download>Download audio (WAV, 862 KB)</a></p>
+          </figure>
+          <details class="project-audio-credits">
+            <summary>Audio credits</summary>
+            <p>Recordings from ESC-50, curated by Karol J. Piczak, were spatialized using CIPIC HRIRs and mixed for this project. See the <a href="https://github.com/karolpiczak/ESC-50/blob/master/LICENSE">ESC-50 license and attributions</a>.</p>
+            <ul class="project-list">
+              <li>Fireworks: <a href="https://freesound.org/people/daveincamas/sounds/160614/">Fireworks July 4, 2012</a> by daveincamas (CC0).</li>
+              <li>Cat: <a href="https://freesound.org/people/aminut/sounds/177614/">02 Cat Miauing</a> by aminut (CC0).</li>
+              <li>Dog: <a href="https://freesound.org/people/qubodup/sounds/213855/">Tiny Dog Barking in Park</a> by qubodup (CC BY).</li>
+            </ul>
+          </details>
         </section>
         <section>
-          <h2>Why it matters</h2>
-          <p>Distinguishing sounds in a noisy setting is a building block for systems that need to understand their acoustic surroundings. The project connects an interest in audio localization with the broader challenge of extracting useful information from overlapping signals.</p>
+          <h2>A model with three learning objectives</h2>
+          <p>Implemented in Python and PyTorch, the prototype uses a one-dimensional convolutional encoder to extract features from the stereo waveform and a transposed-convolution decoder to reconstruct audio. Classification heads predict one of six sound categories and one of four directions, with the model configured for three sources per mixture.</p>
+          <p>Training combines mean squared error (MSE) for waveform reconstruction with cross-entropy losses for sound classification and direction prediction. The workflow uses the Adam optimizer, batches of four mixtures, saved checkpoints for continued training, and an early-stopping rule based on training loss. NumPy, SciPy, and SoundFile support the audio and data pipeline. The implementation is available in <a href="https://github.com/Metrix745/Spatial-Audio-Differentiation/blob/main/model.py">the model source</a>.</p>
+        </section>
+        <section aria-labelledby="results-title">
+          <h2 id="results-title">Experimental results</h2>
+          <p>The CMSC499 notebook reports three main experiments using 900 training mixtures and 100 test mixtures. An earlier smoke test reused the training data for evaluation and is excluded from this comparison.</p>
+          <div class="project-table-wrapper" role="region" aria-labelledby="results-title" tabindex="0">
+            <table class="project-table">
+              <caption>Recorded test results. Lower separation MSE and higher classification and localization accuracy are better.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Experiment</th>
+                  <th scope="col">Separation MSE</th>
+                  <th scope="col">Sound classification</th>
+                  <th scope="col">Localization</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Chance baseline</th>
+                  <td>&mdash;</td>
+                  <td>16.67%</td>
+                  <td>25.00%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Run 1</th>
+                  <td>0.0104</td>
+                  <td>38.00%</td>
+                  <td>66.00%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Run 2</th>
+                  <td>0.0065</td>
+                  <td>39.00%</td>
+                  <td>62.33%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Run 3</th>
+                  <td>0.0065</td>
+                  <td>40.33%</td>
+                  <td>49.00%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Run 1 stopped at epoch 12 with an early-stopping patience of five epochs. Run 2 increased that patience to ten and stopped at epoch 27, reducing reconstruction error while maintaining classification accuracy above chance. Run 3 continued from Run 2 for another 20 epochs; localization fell to 49% while separation MSE stayed unchanged. The notebook identifies Run 2 as the best balance across the three tasks and suggests overfitting as a possible explanation for Run 3's decline.</p>
+        </section>
+        <section>
+          <h2>Limitations and next steps</h2>
+          <p>The experiments were evaluated on synthesized mixtures. CPU-only training on a laptop took upwards of an hour per epoch for 900 training examples, limiting the amount of experimentation. The notebook also identifies distinguishing front from back as a likely difficulty and proposes testing alternative HRTFs, which vary with a listener's anatomy.</p>
+          <p>Proposed improvements include generating more training mixtures, augmenting the audio, using CUDA-capable hardware, and investigating high- versus low-urgency sound categories. Adapting the model to real-time input and connecting its predictions to physical haptic feedback would move the work toward the original accessibility goal.</p>
+        </section>
+        <section>
+          <h2>What I learned</h2>
+          <p>This project developed my experience with spatial audio, dataset preparation, and neural networks with multiple learning objectives. Comparing the training runs showed how dataset size, training duration, and compute resources affect performance, and why improvement on one task does not necessarily carry over to another.</p>
+        </section>
+        <section>
+          <h2>Sources and project materials</h2>
+          <p>The experiment setup, recorded results, and discussion above are drawn from my CMSC499 research notebook, <cite>CMSC499_Nicholas_Harrell.ipynb</cite>. The public repository contains the data-generation, dataset, model, training, and evaluation scripts.</p>
+          <ul class="project-list">
+            <li><a href="https://github.com/Metrix745/Spatial-Audio-Differentiation/blob/main/README.md">Project README and workflow</a></li>
+            <li><a href="https://github.com/Metrix745/Spatial-Audio-Differentiation/blob/main/generate_data.py">Spatial audio data-generation code</a></li>
+            <li><a href="https://github.com/Metrix745/Spatial-Audio-Differentiation/blob/main/test_model.py">Evaluation code</a></li>
+            <li><a href="https://github.com/karolpiczak/ESC-50">ESC-50 environmental sound dataset</a></li>
+            <li><a href="https://github.com/amini-allight/cipic-hrtf-database">CIPIC HRTF database and documentation</a></li>
+          </ul>
         </section>
         <div class="project-actions">
           <a class="btn" href="https://github.com/Metrix745/Spatial-Audio-Differentiation">View on GitHub</a>
