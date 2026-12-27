@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AirDrop collaborative robotics research at UMBC, combining terrain classification, custom A* path planning, and IMU-based navigation with an Extended Kalman Filter." />
+    <title>AirDrop Collaborative Robotics | Nicholas Harrell</title>
+    <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/media.css" />
+    <link rel="stylesheet" href="../css/project.css" />
+  </head>
+  <body class="project-page">
+    <header class="project-header">
+      <div class="container">
+        <div class="header-nav">
+          <a href="../index.html#home" class="logo">N<span>.</span>Harrell</a>
+          <nav aria-label="Main navigation">
+            <ul class="project-nav">
+              <li><a href="../index.html#projects">Research</a></li>
+              <li><a href="../index.html#other-projects">Other Projects</a></li>
+              <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="container project-detail">
+      <a class="project-back" href="../index.html#projects">&larr; Back to research projects</a>
+      <article>
+        <p class="project-category">Collaborative Robotics &middot; Autonomous Navigation</p>
+        <h1>AirDrop Collaborative Robotics</h1>
+        <p class="project-summary">Connecting terrain perception, path planning, and onboard navigation for mobile collaborative robotics.</p>
+        <p class="project-context">June&ndash;August 2023 &middot; Center for Real-time Distributed Sensing and Autonomy, UMBC &middot; Baltimore, Maryland</p>
+        <section>
+          <h2>Research overview</h2>
+          <p>AirDrop was a mobile collaborative robotics research project at UMBC. My contributions focused on helping a robot interpret its environment, plan a route suited to its capabilities, and navigate autonomously using onboard computing and sensor data.</p>
+        </section>
+        <section>
+          <h2>Understanding the terrain</h2>
+          <p>I used OpenCV and an image segmentation model to classify terrain for mobile robot path planning. Terrain information gives the planning system a way to account for differences in the surfaces a robot may encounter along a route.</p>
+        </section>
+        <section>
+          <h2>Planning a route</h2>
+          <p>I developed a custom A* algorithm that adjusts to agent and environmental factors. The work connected the robot's perception of terrain with route selection, with the goal of making traversal more efficient while accounting for the conditions and capabilities relevant to the agent.</p>
+        </section>
+        <section>
+          <h2>Onboard navigation</h2>
+          <p>I employed a Raspberry Pi and an inertial measurement unit (IMU) for autonomous navigation using an Extended Kalman Filter. This added the state-estimation component needed to connect a planned route with the robot's estimated motion.</p>
+        </section>
+        <section>
+          <h2>Research contribution</h2>
+          <p>The project brought together three parts of a robotics system: perceiving terrain, deciding where to travel, and estimating motion during navigation. It developed my experience connecting computer vision and planning algorithms with embedded hardware.</p>
+        </section>
+        <div class="project-actions">
+          <a class="btn" href="../index.html#projects">Research projects</a>
+          <a class="btn btn-white" href="../index.html#contact">Contact</a>
+        </div>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row footer-copyright">
+        <p>&copy; Nicholas Harrell</p>
+      </div>
+    </footer>
+  </body>
+</html>

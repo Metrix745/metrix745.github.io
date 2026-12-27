@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MedStar human pose analysis research using OpenCV calibration tools, two-camera trial preparation, and a Pose2Sim configuration for 3D reconstruction and trajectory filtering." />
+    <title>Human Pose Analysis Pipeline for Clinical Settings | Nicholas Harrell</title>
+    <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/media.css" />
+    <link rel="stylesheet" href="../css/project.css" />
+  </head>
+  <body class="project-page">
+    <header class="project-header">
+      <div class="container">
+        <div class="header-nav">
+          <a href="../index.html#home" class="logo">N<span>.</span>Harrell</a>
+          <nav aria-label="Main navigation">
+            <ul class="project-nav">
+              <li><a href="../index.html#projects">Research</a></li>
+              <li><a href="../index.html#other-projects">Other Projects</a></li>
+              <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="container project-detail">
+      <a class="project-back" href="../index.html#projects">&larr; Back to research projects</a>
+      <article>
+        <p class="project-category">Computer Vision &middot; Human Pose Estimation</p>
+        <h1>Human Pose Analysis Pipeline for Clinical Settings</h1>
+        <p class="project-summary">Building a repeatable workflow for camera calibration, paired video preparation, and three-dimensional human pose analysis in a clinical research setting.</p>
+        <p class="project-context">December 2025&ndash;May 2026 &middot; Innovation in Motion Laboratory, MedStar Health &middot; Advised by Dr. Samantha Snyder</p>
+        <figure class="project-figure">
+          <img src="../img/works/clinical-calibration-debug.png" alt="Calibration board with green reference-corner crosses and a legend identifying blue reprojected object points" width="1920" height="1080" />
+          <figcaption>A saved calibration debug view from the MedStar workflow. Green crosses mark reference points; the blue markers identify reprojected object points for inspection.</figcaption>
+        </figure>
+        <section>
+          <h2>Research overview</h2>
+          <p>At MedStar Health's Innovation in Motion Laboratory, I developed a computer vision workflow to prepare recordings from multiple camera perspectives for human movement analysis. The project uses Python and OpenCV for video preparation and Pose2Sim for the broader three-dimensional pose-estimation workflow.</p>
+          <p>The work addresses the steps between collecting video and obtaining usable motion data: extracting calibration images, checking calibration targets, pairing camera recordings, and organizing trials for consistent downstream processing.</p>
+        </section>
+        <section>
+          <h2>From recordings to analysis-ready trials</h2>
+          <ol class="project-list">
+            <li>Separate intrinsic and extrinsic calibration recordings from the movement trials.</li>
+            <li>Extract calibration images with OpenCV and inspect checkerboard detection.</li>
+            <li>Match recordings from the two camera folders by filename and copy each pair into a numbered trial.</li>
+            <li>Apply the Pose2Sim project configuration for calibration, pose estimation, person association, and triangulation.</li>
+            <li>Filter reconstructed trajectories and prepare motion-data exports for further analysis.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>Camera calibration and checkerboard inspection</h2>
+          <p>Intrinsic calibration describes a camera's imaging properties, while extrinsic calibration describes its position and orientation relative to the scene. Both are needed to interpret observations from different viewpoints in a shared coordinate system.</p>
+          <p>The preparation script identifies calibration videos using the <code>int</code> and <code>ext</code> filename prefixes. It extracts JPEG images every ten seconds, limiting extraction to the shortest recording in each calibration group so the cameras use a common time span. Intrinsic and extrinsic image sets are stored separately, with a subfolder for each recording.</p>
+          <p>A separate checkerboard utility runs OpenCV's corner detector on either a single image or a video. It accepts a configurable number of inner corners and overlays detected corners for visual inspection. The Pose2Sim configuration also enables calibration debug images and reprojection-error display.</p>
+        </section>
+        <section aria-labelledby="calibration-image-title">
+          <h2 id="calibration-image-title">Calibration target from two viewpoints</h2>
+          <figure class="project-figure">
+            <img src="../img/works/clinical-calibration-views.jpg" alt="Two views of the same floor-mounted calibration checkerboard, with camera 1 on the left and camera 2 on the right" width="768" height="288" loading="lazy" />
+            <figcaption>Camera 1 is shown on the left and camera 2 on the right. The same floor-mounted checkerboard appears at different angles in the two recordings. Both views are cropped to the target area.</figcaption>
+          </figure>
+        </section>
+        <section>
+          <h2>Pairing recordings by trial</h2>
+          <p>The current workflow looks for matching filenames in the two camera folders, sorts the matching pairs, and creates numbered trial directories. Each pair is copied into its trial's video folder with a camera-specific prefix, preserving the original recordings and identifying their viewpoints.</p>
+          <p>This organization supplies a consistent input structure for subsequent analysis. Pairing by filename establishes which recordings belong together; temporal synchronization still needs to be checked separately. The preparation script creates a configuration placeholder for each trial, while the full Pose2Sim settings are maintained in a separate project configuration.</p>
+        </section>
+        <section aria-labelledby="body-pose-title">
+          <h2 id="body-pose-title">Body pose estimation in video</h2>
+          <figure class="project-figure">
+            <video class="project-video" controls playsinline preload="none" poster="../video/clinical-pose/body-pose-overlay.jpg" aria-labelledby="body-pose-label" aria-describedby="body-pose-description">
+              <source src="../video/clinical-pose/body-pose-overlay.mp4" type="video/mp4" />
+              Your browser does not support embedded video. <a href="../video/clinical-pose/body-pose-overlay.mp4">Download the body pose excerpt</a>.
+            </video>
+            <figcaption id="body-pose-label">Body pose overlay during seated arm movement &middot; 8 seconds &middot; Silent</figcaption>
+            <p id="body-pose-description">Colored joint markers and connected segments track the arms, torso, legs, and feet as the participant raises their arms. This excerpt shows the 2D pose detections used before reconstruction across camera views. The video is cropped to the body, and the facial area is masked for display.</p>
+          </figure>
+        </section>
+        <section aria-labelledby="pose-configuration-title">
+          <h2 id="pose-configuration-title">Pose estimation and reconstruction settings</h2>
+          <p>The project configuration describes a single-person workflow with body and foot keypoints, cross-camera association, triangulation, and trajectory filtering. These are configuration choices recorded in the project files, rather than measured performance results.</p>
+          <div class="project-table-wrapper" role="region" aria-labelledby="pose-configuration-title" tabindex="0">
+            <table class="project-table">
+              <caption>Selected settings from the MedStar Pose2Sim project configuration.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Stage</th>
+                  <th scope="col">Configured setting</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Pose estimation</th>
+                  <td>Body with feet; balanced mode</td>
+                  <td>Estimate body and foot keypoints in each view.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pose output</th>
+                  <td>OpenPose-format keypoints and annotated video</td>
+                  <td>Store detections in a consistent format and support visual review.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Triangulation</th>
+                  <td>At least two cameras</td>
+                  <td>Reconstruct points using observations from multiple views.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Reconstruction quality checks</th>
+                  <td>Keypoint likelihood threshold: 0.3; reprojection-error threshold: 15 pixels</td>
+                  <td>Apply confidence and geometric-consistency checks during reconstruction.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Trajectory filtering</th>
+                  <td>Outlier rejection and a fourth-order Butterworth filter at 6 Hz</td>
+                  <td>Reduce outliers and smooth the reconstructed motion trajectories.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h2>Outputs and downstream analysis</h2>
+          <p>The project folder contains extracted calibration images, configuration and log files, pose data, and an exported TRC trajectory file. The Pose2Sim configuration also enables C3D exports and filtering plots, providing options for inspecting and using the reconstructed motion in later analysis.</p>
+          <p>My contribution centered on connecting video preparation with this analysis workflow. The OpenCV preparation script and checkerboard utility support the input and inspection stages; Pose2Sim supplies the reconstruction framework. The configuration includes further marker-augmentation and kinematics options for downstream processing.</p>
+        </section>
+        <section>
+          <h2>Scope and lessons learned</h2>
+          <p>The work emphasized how calibration, organized recordings, and quality checks affect the usability of motion data. Calibration images need visible, correctly specified targets; camera pairs need appropriate temporal alignment; and keypoint tracks need inspection for missing detections and reconstruction errors.</p>
+          <p>The available materials document the processing workflow and its settings. They do not provide a clinical accuracy benchmark or patient-outcome evaluation. The preparation script organizes the inputs, with calibration and pose analysis performed as separate stages in the broader workflow.</p>
+        </section>
+        <section>
+          <h2>Project materials</h2>
+          <p>This description is based on the MedStar project files: <cite>workflow.py</cite> for frame extraction and trial pairing, <cite>detect_checkerboard.py</cite> for calibration-target inspection, and <cite>Config.toml</cite> for the Pose2Sim settings. The project README provides the initial workflow documentation; the trial-pairing behavior described here follows the current implementation.</p>
+        </section>
+        <p class="project-context">The calibration images come from saved debug output and cropped camera views. The body-pose excerpt comes from the annotated video in the processed MedStar archive.</p>
+        <div class="project-actions">
+          <a class="btn" href="../index.html#projects">Research projects</a>
+          <a class="btn btn-white" href="../index.html#contact">Contact</a>
+        </div>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row footer-copyright">
+        <p>&copy; Nicholas Harrell</p>
+      </div>
+    </footer>
+  </body>
+</html>

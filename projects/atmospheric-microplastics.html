@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Tracking Atmospheric Microplastics: using NOAA's HYSPLIT model to trace where the wind could carry microplastics from ten U.S. landfills." />
-    <title>Tracking Atmospheric Microplastics | Nicholas Harrell</title>
+    <meta name="description" content="Virginia Tech research using HYSPLIT forward trajectories to study possible transport of microplastics from U.S. landfills and identify areas for deposition sampling." />
+    <title>Transmission and Deposition of Atmospheric Microplastics | Nicholas Harrell</title>
     <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon" />
     <link rel="stylesheet" href="../css/main.css" />
     <link rel="stylesheet" href="../css/media.css" />
@@ -17,7 +17,8 @@
           <a href="../index.html#home" class="logo">N<span>.</span>Harrell</a>
           <nav aria-label="Main navigation">
             <ul class="project-nav">
-              <li><a href="../index.html#projects">Works</a></li>
+              <li><a href="../index.html#projects">Research</a></li>
+              <li><a href="../index.html#other-projects">Other Projects</a></li>
               <li><a href="../index.html#contact">Contact</a></li>
             </ul>
           </nav>
@@ -25,56 +26,82 @@
       </div>
     </header>
     <main class="container project-detail">
-      <a class="project-back" href="../index.html#projects">&larr; Back to all projects</a>
+      <a class="project-back" href="../index.html#projects">&larr; Back to research projects</a>
       <article>
-        <p class="project-category">Atmospheric Modeling</p>
-        <h1>Tracking Atmospheric Microplastics</h1>
-        <p class="project-summary">Using NOAA's HYSPLIT model to trace where the wind could carry microplastics from ten large U.S. landfills.</p>
+        <p class="project-category">Environmental Research &middot; Atmospheric Modeling</p>
+        <h1>Transmission and Deposition of Atmospheric Microplastics</h1>
+        <p class="project-summary">Investigating where microplastics emitted from landfills could travel through the atmosphere, using forward trajectories to identify possible areas of deposition.</p>
+        <p class="project-context">Summer 2022 &middot; AIRFlowS Lab, Virginia Tech &middot; Advised by Dr. Hosein Foroutan</p>
         <figure class="project-figure">
-          <video controls playsinline preload="metadata" poster="../img/works/microplastics-poster.jpg" width="1920" height="1080" aria-label="Animated maps of HYSPLIT air trajectories from ten U.S. landfills and into Blacksburg, Virginia">
-            <source src="../video/microplastics-hysplit-trajectories.mp4" type="video/mp4" />
-            <a href="../video/microplastics-hysplit-trajectories.mp4">Download the trajectory video</a>
-          </video>
-          <figcaption>HYSPLIT air trajectories from the landfills in summer and winter, followed by back trajectories from Blacksburg, Virginia. 1 min 48 s, no sound.</figcaption>
+          <img src="../img/works/microplastics-national-summer.png" alt="HYSPLIT summer trajectory-frequency map showing modeled transport footprints around landfill sites across the United States" />
+          <figcaption>Saved summer-run HYSPLIT output across the selected U.S. landfill sites. Colors show modeled trajectory frequency, rather than measured microplastic concentration.</figcaption>
         </figure>
         <section>
-          <h2>Project overview</h2>
-          <p>Microplastics are light enough to be lifted and carried by the wind, and landfills are one possible source. This project, carried out with Hosein Foroutan in the Virginia Tech AIRFlowS Lab in summer 2022, used modeled air trajectories to explore where particles leaving a landfill could travel, and where air reaching Virginia Tech had been.</p>
+          <h2>Research question</h2>
+          <p>Landfills are a potential source of airborne microplastics. This preliminary study asked where air moving away from major landfill sites could carry emitted particles, and which nearby areas would be useful priorities for future sampling.</p>
+          <p>My summer symposium poster, <cite>Tracking Emitted Microplastics from City Landfills Using Atmospheric Forward Trajectory Models</cite>, documents the modeling study. It uses forward trajectories starting at landfill locations to explore possible transport pathways and compare winter and summer conditions.</p>
         </section>
         <section>
-          <h2>Approach</h2>
-          <p>Ten open landfills were chosen from the Landfill Methane Outreach Program database, based on the product of each site's area and the amount of waste it held. They are in Texas, Florida, California, Nevada, Colorado, and Washington.</p>
-          <p>Forward trajectories were then run in HYSPLIT from each site on one summer day (June 20, 2022) and one winter day (December 21, 2021), mostly from release heights of 200 to 1,000 meters. Each run lasted six hours, a window based on a settling velocity of 1.7 cm per second for fibrous particles. Back trajectories then traced air arriving in Blacksburg on May 31, 2022 back through the previous twelve days.</p>
-          <p>Alongside the modeling, the work included examining collected deposition samples under a microscope and identifying microplastics with Raman spectroscopy.</p>
+          <h2>Trajectory video</h2>
+          <figure class="project-figure">
+            <video class="project-video" controls playsinline preload="none" poster="../img/works/microplastics-poster.jpg" aria-labelledby="trajectory-video-label" aria-describedby="trajectory-video-description">
+              <source src="../video/microplastics-hysplit-trajectories.mp4" type="video/mp4" />
+              Your browser does not support embedded video. <a href="../video/microplastics-hysplit-trajectories.mp4">Download the trajectory video</a>.
+            </video>
+            <figcaption id="trajectory-video-label">HYSPLIT trajectories from the landfills and into Blacksburg &middot; 1 minute 48 seconds, no sound</figcaption>
+            <p id="trajectory-video-description">Air leaves each landfill on one summer and one winter day. The video then turns around and follows air arriving in Blacksburg, Virginia on May 31, 2022 back through the previous twelve days.</p>
+          </figure>
+          <p>Ten of the twenty Blacksburg back trajectories passed within 100 kilometers of a Dallas landfill five days before arrival. That marks a possible route for landfill particles, not evidence that plastic made the trip.</p>
+          <p>The paths show modeled air, which can serve as an indicator of the travel of atmospheric microplastics.</p>
         </section>
         <section>
-          <h2>What the trajectories show</h2>
-          <p>The same landfill could send air in very different directions on the two days. Air from the Dallas area crossed into Oklahoma in the summer run, but stayed in North Texas in the winter run. In Florida, winter air from Monarch Hill ran up the Atlantic coast, while summer air stayed close to the site.</p>
-          <p>Ten of the twenty Blacksburg back trajectories passed within 100 km of a Dallas landfill five days before arrival. That marks a possible route for landfill particles, not evidence that plastic made the trip.</p>
+          <h2>Selecting landfill sites</h2>
+          <p>The study used the Landfill Methane Outreach Program database to select ten large U.S. landfill sites. The selection considered operating status, current landfill area, and waste in place as indicators relevant to investigating potential emission sources.</p>
+          <p>Regional comparisons focused on Texas, California, and Florida. These included McCarty Road, McCommas Bluff, and DFW Recycling &amp; Disposal Facility in Texas; Sunshine Canyon and West Miramar in California; and Orange County and Monarch Hill in Florida.</p>
         </section>
         <section>
-          <h2>Research poster and abstract</h2>
-          <p>The landfill results were presented in a 2022 summer symposium poster. It identifies Dallas as the city most likely to be affected, because two large landfills are close together there.</p>
+          <h2>Modeling atmospheric transport</h2>
+          <p>I used NOAA's Hybrid Single-Particle Lagrangian Integrated Trajectory model (HYSPLIT) to investigate forward air trajectories from the selected landfill sites. The poster records Global Forecast System meteorological data at 0.25-degree resolution, release heights of 200&ndash;1,000 meters above ground, and six-hour model runs.</p>
+          <p>A settling velocity of 1.7 centimeters per second for fibrous particles informed the study's estimated deposition window. Winter and summer comparisons used December 21, 2021 and June 20, 2022. The saved frequency maps label an averaging range of 0&ndash;1,000 meters.</p>
+          <ol class="project-list">
+            <li>Select candidate landfill sources using the database attributes.</li>
+            <li>Run forward trajectories under the selected seasonal meteorological conditions.</li>
+            <li>Examine trajectory-frequency footprints and overlap between nearby sites.</li>
+            <li>Identify candidate hot zones for subsequent deposition sampling.</li>
+          </ol>
         </section>
-        <figure class="project-figure">
-          <a href="../posters/microplastics-poster-2022.pdf">
-            <img src="../img/works/microplastics-research-poster.jpg" width="1980" height="1320" loading="lazy" alt="Research poster titled Tracking Emitted Microplastics from City Landfills Using Atmospheric Forward Trajectory Models, by Nicholas Harrell and Hosein Foroutan" />
-          </a>
-          <figcaption><a href="../posters/microplastics-poster-2022.pdf">Open the full poster (PDF)</a></figcaption>
-        </figure>
-        <details class="project-abstract">
-          <summary>Read the abstract</summary>
-          <p>The US is the top producer of plastic waste in the world. It is estimated that humans consume 100,000 microplastics annually with unknown health effects. In marine environments, microplastics have been found to disrupt reproductive systems, stunt growth, and diminish appetite. Compared to marine environments, microplastics in the air are far less studied. By studying landfills, where nearly 80% of plastic waste is stored, concentrated areas of atmospheric microplastic exposure can be identified. In this study, atmospheric forward trajectories originating from a number of city landfills across the US are simulated over various time periods using the Hybrid Single Particle Lagrangian Integrated Trajectory (HYSPLIT) model. Landfills for this study are chosen based on the product of the current landfill area and waste in place, according to the Landfill Methane Outreach Program Database. Configuring the range parameters to 200-1000 meters above ground level allows tracking of particles that are most likely to travel long distances in the air. Using a settling velocity of 2.1 centimeters per second for fibrous particles, it takes roughly 6 hours for deposition. By compiling these trajectories into a frequency/heat map, concentrated areas are highlighted. Simulation results show hot areas are within 20 kilometers of the landfill, and no farther than 170 kilometers. This work allows future experiments involving collecting deposition samples in high-risk areas, quantifying how many microplastics are being emitted from city landfills.</p>
-          <p><a href="../posters/microplastics-abstract-2022.pdf">Open the abstract (PDF)</a></p>
-        </details>
         <section>
-          <h2>Reading the results</h2>
-          <p>The paths show modeled air, which can serve as an indicator of the travel of atmospheric microplastics. They do not track the particles themselves, and the uncertainty in a path grows with the distance it covers.</p>
-          <p>The abstract and poster describe a reach of up to 170 km. Some of the runs in the video travel farther than that, up to 298 km from the DFW landfill in summer.</p>
+          <h2>Regional patterns and findings</h2>
+          <p>The poster identifies areas within roughly 20 kilometers of a source as the highest-priority locations in the modeled footprints, with potential transport extending to about 170 kilometers. These distances summarize the study's modeled scenarios; they are not field measurements of deposited plastic. Some of the runs in the video travel farther, up to 298 kilometers from the DFW landfill in summer.</p>
+          <p>Dallas stood out because of the proximity of major landfill sites. Within the study's six-hour window, the poster reports overlapping trajectories between the DFW and McCommas sites. This overlap motivated attention to areas potentially influenced by more than one source.</p>
+          <figure class="project-figure">
+            <img src="../img/works/microplastics-texas-summer.png" alt="Texas summer HYSPLIT frequency map showing a northern transport footprint near Dallas and a separate southern footprint near Houston" loading="lazy" />
+            <figcaption>Texas summer-run frequency output. The northern and southern footprints illustrate the regional transport patterns examined in the study.</figcaption>
+          </figure>
+        </section>
+        <section>
+          <h2>Connecting transport with deposition</h2>
+          <p>The trajectory analysis identifies possible pathways and sampling priorities. Quantifying deposited microplastics requires additional evidence about emission rates, particle properties, and deposition processes.</p>
+          <p>The poster proposes collecting samples in the identified hot zones and using HYSPLIT's dispersion model to represent particles with specified masses and settling velocities. These steps would connect the preliminary transport analysis with estimates and measurements of deposition.</p>
+        </section>
+        <section>
+          <h2>Research materials and acknowledgments</h2>
+          <p>The content and figures on this page come from the 2022 symposium poster and the saved HYSPLIT outputs in the VT project folder. The study acknowledges guidance from Ali Hossein Mardi, Noora AlAmiri, and Charbel Harb, the Virginia Tech Data Science Program, and support in part from NSF grant 1922516.</p>
+          <figure class="project-figure">
+            <a href="../documents/microplastics-poster.pdf">
+              <img src="../img/works/microplastics-research-poster.jpg" width="1980" height="1320" loading="lazy" alt="Research poster titled Tracking Emitted Microplastics from City Landfills Using Atmospheric Forward Trajectory Models, by Nicholas Harrell and Hosein Foroutan" />
+            </a>
+            <figcaption><a href="../documents/microplastics-poster.pdf">Read the original research poster (PDF)</a></figcaption>
+          </figure>
+          <details class="project-abstract">
+            <summary>Read the abstract</summary>
+            <p>The US is the top producer of plastic waste in the world. It is estimated that humans consume 100,000 microplastics annually with unknown health effects. In marine environments, microplastics have been found to disrupt reproductive systems, stunt growth, and diminish appetite. Compared to marine environments, microplastics in the air are far less studied. By studying landfills, where nearly 80% of plastic waste is stored, concentrated areas of atmospheric microplastic exposure can be identified. In this study, atmospheric forward trajectories originating from a number of city landfills across the US are simulated over various time periods using the Hybrid Single Particle Lagrangian Integrated Trajectory (HYSPLIT) model. Landfills for this study are chosen based on the product of the current landfill area and waste in place, according to the Landfill Methane Outreach Program Database. Configuring the range parameters to 200-1000 meters above ground level allows tracking of particles that are most likely to travel long distances in the air. Using a settling velocity of 2.1 centimeters per second for fibrous particles, it takes roughly 6 hours for deposition. By compiling these trajectories into a frequency/heat map, concentrated areas are highlighted. Simulation results show hot areas are within 20 kilometers of the landfill, and no farther than 170 kilometers. This work allows future experiments involving collecting deposition samples in high-risk areas, quantifying how many microplastics are being emitted from city landfills.</p>
+            <p><a href="../documents/microplastics-abstract.pdf">Open the abstract (PDF)</a></p>
+          </details>
         </section>
         <div class="project-actions">
-          <a class="btn" href="https://airflows.cee.vt.edu/">Visit the lab website</a>
-          <a class="btn btn-white" href="../index.html#projects">All projects</a>
+          <a class="btn" href="../index.html#projects">Research projects</a>
+          <a class="btn btn-white" href="../index.html#contact">Contact</a>
         </div>
       </article>
     </main>

@@ -74,21 +74,10 @@
   width: auto;
 }
 
-.project-figure video {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .project-figure figcaption {
   margin-top: 1.5rem;
   font-size: 1.3rem;
   color: var(--gray-text-color);
-}
-
-.project-figure figcaption a {
-  color: var(--secondary-accent);
-  text-decoration: underline;
 }
 
 .project-detail section {
@@ -105,8 +94,92 @@
   color: var(--gray-text-color);
 }
 
+.project-context {
+  margin-top: 1.5rem;
+  color: var(--gray-text-color);
+  font-size: 1.4rem;
+}
+
+.project-audio {
+  display: block;
+  width: 100%;
+  margin: 2rem 0;
+}
+
+.project-video {
+  display: block;
+  max-width: 100%;
+  max-height: 54rem;
+  margin: 0 auto;
+  background: #000;
+}
+
+.project-audio-credits {
+  font-size: 1.3rem;
+  color: var(--gray-text-color);
+}
+
 .project-detail section p + p {
   margin-top: 1.5rem;
+}
+
+.project-detail section a {
+  color: var(--secondary-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.project-list {
+  margin: 1.5rem 0;
+  padding-left: 2.5rem;
+  color: var(--gray-text-color);
+}
+
+ul.project-list li {
+  list-style: disc;
+}
+
+.project-list li + li {
+  margin-top: 0.8rem;
+}
+
+.project-table-wrapper {
+  margin: 2rem 0;
+  overflow-x: auto;
+}
+
+.project-table-wrapper:focus-visible {
+  outline: 3px solid var(--secondary-accent);
+  outline-offset: 3px;
+}
+
+.project-table {
+  width: 100%;
+  min-width: 56rem;
+  border-collapse: collapse;
+  font-size: 1.4rem;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-table caption {
+  padding-bottom: 1rem;
+  color: var(--gray-text-color);
+  text-align: left;
+}
+
+.project-table th,
+.project-table td {
+  padding: 1.2rem;
+  border-bottom: 1px solid var(--gray-color-3);
+}
+
+.project-table th {
+  font-weight: 600;
+}
+
+.project-table thead {
+  background: var(--primary-bg-color);
 }
 
 .project-abstract {
@@ -129,12 +202,6 @@
 
 .project-abstract p {
   margin-top: 1.5rem;
-  color: var(--gray-text-color);
-}
-
-.project-abstract a {
-  color: var(--secondary-accent);
-  text-decoration: underline;
 }
 
 .project-actions {
