@@ -86,6 +86,11 @@
   color: var(--gray-text-color);
 }
 
+.project-figure figcaption a {
+  color: var(--secondary-accent);
+  text-decoration: underline;
+}
+
 .project-detail section {
   margin: 3rem 0;
 }
