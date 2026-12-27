@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tracking Atmospheric Microplastics: using NOAA's HYSPLIT model to trace where the wind could carry microplastics from ten U.S. landfills." />
+    <title>Tracking Atmospheric Microplastics | Nicholas Harrell</title>
+    <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/media.css" />
+    <link rel="stylesheet" href="../css/project.css" />
+  </head>
+  <body class="project-page">
+    <header class="project-header">
+      <div class="container">
+        <div class="header-nav">
+          <a href="../index.html#home" class="logo">N<span>.</span>Harrell</a>
+          <nav aria-label="Main navigation">
+            <ul class="project-nav">
+              <li><a href="../index.html#projects">Works</a></li>
+              <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="container project-detail">
+      <a class="project-back" href="../index.html#projects">&larr; Back to all projects</a>
+      <article>
+        <p class="project-category">Atmospheric Modeling</p>
+        <h1>Tracking Atmospheric Microplastics</h1>
+        <p class="project-summary">Using NOAA's HYSPLIT model to trace where the wind could carry microplastics from ten large U.S. landfills.</p>
+        <figure class="project-figure">
+          <video controls playsinline preload="metadata" poster="../img/works/microplastics-poster.jpg" width="1920" height="1080" aria-label="Animated maps of HYSPLIT air trajectories from ten U.S. landfills and into Blacksburg, Virginia">
+            <source src="../video/microplastics-hysplit-trajectories.mp4" type="video/mp4" />
+            <a href="../video/microplastics-hysplit-trajectories.mp4">Download the trajectory video</a>
+          </video>
+          <figcaption>HYSPLIT air trajectories from the landfills in summer and winter, followed by back trajectories from Blacksburg, Virginia. 1 min 48 s, no sound.</figcaption>
+        </figure>
+        <section>
+          <h2>Project overview</h2>
+          <p>Microplastics are light enough to be lifted and carried by the wind, and landfills are one possible source. This project, carried out in the Virginia Tech AIRFlowS Lab in summer 2022, used modeled air trajectories to explore where particles leaving a landfill could travel, and where air reaching Virginia Tech had been.</p>
+        </section>
+        <section>
+          <h2>Approach</h2>
+          <p>Forward trajectories were run in HYSPLIT from ten landfills in Texas, Florida, California, Nevada, Colorado, and Washington. Each run followed the air for six hours on one summer day (June 20, 2022) and one winter day (December 21, 2021), mostly from release heights of 200 to 1,000 meters. Back trajectories then traced air arriving in Blacksburg on May 31, 2022 back through the previous twelve days.</p>
+          <p>Alongside the modeling, the work included examining collected deposition samples under a microscope and identifying microplastics with Raman spectroscopy.</p>
+        </section>
+        <section>
+          <h2>What the trajectories show</h2>
+          <p>The same landfill could send air in very different directions on the two days. Air from the Dallas area reached Oklahoma in the summer run, up to 298 km away, but moved no more than 59 km in the winter run. In Florida, winter air from Monarch Hill ran 179 km up the Atlantic coast, while summer air stayed within 33 km.</p>
+          <p>Ten of the twenty Blacksburg back trajectories passed within 100 km of a Dallas landfill five days before arrival. That marks a possible route for landfill particles, not evidence that plastic made the trip.</p>
+        </section>
+        <section>
+          <h2>Reading the results</h2>
+          <p>The paths show modeled air, which can serve as an indicator of the travel of atmospheric microplastics. They do not track the particles themselves, and the uncertainty in a path grows with the distance it covers.</p>
+        </section>
+        <div class="project-actions">
+          <a class="btn" href="https://airflows.cee.vt.edu/">Visit the lab website</a>
+          <a class="btn btn-white" href="../index.html#projects">All projects</a>
+        </div>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row footer-copyright">
+        <p>&copy; Nicholas Harrell</p>
+      </div>
+    </footer>
+  </body>
+</html>

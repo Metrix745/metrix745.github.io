@@ -74,6 +74,12 @@
   width: auto;
 }
 
+.project-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .project-figure figcaption {
   margin-top: 1.5rem;
   font-size: 1.3rem;
@@ -92,6 +98,10 @@
 
 .project-detail section p {
   color: var(--gray-text-color);
+}
+
+.project-detail section p + p {
+  margin-top: 1.5rem;
 }
 
 .project-actions {
