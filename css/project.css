@@ -114,6 +114,41 @@
   background: #000;
 }
 
+.project-figure-tall {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  text-align: left;
+}
+
+.project-video-tall {
+  flex: none;
+  width: auto;
+  height: 92vh;
+  min-height: 64rem;
+  max-height: 120rem;
+  margin: 0;
+}
+
+.project-tall-text {
+  max-width: 48rem;
+}
+
+.project-tall-title {
+  margin: 0 0 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--main-text-color);
+}
+
+@media (max-width: 600px) {
+  .project-figure-tall {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+}
+
 .project-audio-credits {
   font-size: 1.3rem;
   color: var(--gray-text-color);

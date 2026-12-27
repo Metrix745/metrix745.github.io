@@ -68,14 +68,14 @@
         </section>
         <section aria-labelledby="video-clips-title">
           <h2 id="video-clips-title">Video examples</h2>
-          <p>These eight-second excerpts show the source footage and two stages of the research workflow. The clips are silent; the descriptions explain what to look for.</p>
+          <p>These clips show the source footage, the anchor detection stage, and the finished wall view. The clips are silent; the descriptions explain what to look for.</p>
           <figure class="project-figure">
             <video class="project-video" controls playsinline preload="none" poster="../video/climbing/original-footage.jpg" aria-labelledby="original-video-label" aria-describedby="original-video-description">
               <source src="../video/climbing/original-footage.mp4" type="video/mp4" />
               Your browser does not support embedded video. <a href="../video/climbing/original-footage.mp4">Download the original footage excerpt</a>.
             </video>
             <figcaption id="original-video-label">Original competition footage &middot; 8 seconds</figcaption>
-            <p id="original-video-description">The camera follows two athletes up the wall during the 2021 IFSC World Championships in Moscow. The changing viewpoint is the input that the perspective-correction workflow aims to standardize.</p>
+            <p id="original-video-description">The camera follows two athletes up the wall during the 2021 IFSC World Championships in Moscow. The changing viewpoint is what the perspective correction has to remove.</p>
           </figure>
           <figure class="project-figure">
             <video class="project-video" controls playsinline preload="none" poster="../video/climbing/anchor-masking.jpg" aria-labelledby="masking-video-label" aria-describedby="masking-video-description">
@@ -85,29 +85,40 @@
             <figcaption id="masking-video-label">Anchor detection with body masking &middot; 8 seconds</figcaption>
             <p id="masking-video-description">Bounding boxes and center markers identify visible wall anchors while detections near the climber are excluded using body-keypoint data. This excerpt is cropped to the processed lane.</p>
           </figure>
-          <figure class="project-figure">
-            <video class="project-video" controls playsinline preload="none" poster="../video/climbing/perspective-correction.jpg" aria-labelledby="perspective-video-label" aria-describedby="perspective-video-description">
-              <source src="../video/climbing/perspective-correction.mp4" type="video/mp4" />
-              Your browser does not support embedded video. <a href="../video/climbing/perspective-correction.mp4">Download the perspective correction excerpt</a>.
+          <figure class="project-figure project-figure-tall">
+            <video class="project-video project-video-tall" controls playsinline preload="none" width="600" height="3400" poster="../video/climbing/wall-tracking.jpg" aria-labelledby="wall-video-label" aria-describedby="wall-video-description">
+              <source src="../video/climbing/wall-tracking.mp4" type="video/mp4" />
+              Your browser does not support embedded video. <a href="../video/climbing/wall-tracking.mp4">Download the wall tracking video</a>.
             </video>
-            <figcaption id="perspective-video-label">Experimental perspective correction &middot; 8 seconds</figcaption>
-            <p id="perspective-video-description">Detected anchor points are mapped into the reference wall view. Black areas and changes in alignment show the limits of the experimental transformation and the need for more stable matching between frames.</p>
+            <div class="project-tall-text">
+              <p class="project-tall-title" id="wall-video-label">Perspective corrected and tracked on the full wall &middot; 12 seconds</p>
+              <div id="wall-video-description">
+                <p>Every frame of the same climb is flattened onto one 3 m by 15 m lane of the official wall, drawn to scale.</p>
+                <ul class="project-list">
+                  <li>Yellow numbers mark the 20 large holds, matched to their positions on the official map. A number dims when its hold is hidden or out of the camera's view.</li>
+                  <li>The bright area is what the camera sees at that moment. The darker wall is stitched together from the other frames.</li>
+                  <li>The white figure follows the climber's joints, and the blue line traces the path of the hips from the start signal to the finish pad.</li>
+                </ul>
+                <p><a href="../video/climbing/wall-tracking.mp4">Open the video at full size</a></p>
+              </div>
+            </div>
           </figure>
-          <p>Competition footage: IFSC / Olympic Channel. The annotations and transformations are project outputs from the Hopkins lab folder. The <a href="https://www.youtube.com/watch?v=nmrKMC4Fb5A">original broadcast</a> is linked for context.</p>
+          <p>Competition footage: IFSC / Olympic Channel. The anchor detection clip is a project output from the Hopkins lab folder. The wall view was made in December 2026 from the footage excerpt above. The <a href="https://www.youtube.com/watch?v=nmrKMC4Fb5A">original broadcast</a> is linked for context.</p>
         </section>
         <section>
           <h2>Progress and observations</h2>
           <p>The June progress updates document custom anchor detection, extraction of anchor centers, and experiments with body masks. By the July 16 lab meeting, the workflow included generating reference-wall quadrilaterals, matching a frame quadrilateral, and demonstrating original and transformed views.</p>
-          <p>The resulting prototype established a path from competition footage to a wall-referenced image. Stable correspondence across a complete video remained a central research challenge: a plausible match in one frame could change in the next, producing jumps in the transformed output.</p>
+          <p>The resulting prototype established a path from competition footage to a wall-referenced image. Stable correspondence across a complete video was still unsolved at that point: a plausible match in one frame could change in the next, producing jumps in the transformed output.</p>
+          <p>A later version, completed in December 2026, resolves this for the climb shown above. It finds the large red holds by color, compares them with all 20 positions on the official map, and identifies them separately in each frame. The numbering stayed consistent across the whole clip. The grid of bolt holes in the wall then refines the alignment, typically to within about a centimeter, and a YOLO pose model tracks the climber.</p>
         </section>
         <section>
           <h2>Limitations and next steps</h2>
           <p>The labeled dataset contained more large anchors than small ones, and small-anchor detections had lower confidence. Unfamiliar footage also produced less confident detections. Occlusion, pose-estimation errors, and jitter in anchor centers introduced additional uncertainty into the reference points.</p>
-          <p>The documented next steps were to improve point matching and continuity between frames, including when few anchors are visible near the top of a climb. Reliable perspective correction would support subsequent analysis of body position and movement. This was a preliminary video-processing study; reconstructing full three-dimensional motion and transferring climbing strategies to robots were broader research goals.</p>
+          <p>The finished wall view has been tested on one climb, so other footage is the next check. The climber moves in front of the wall rather than on it, so body heights can be off by up to about 10 cm, and joints hidden from the camera are estimates. This was a preliminary video-processing study; reconstructing full three-dimensional motion and transferring climbing strategies to robots were broader research goals.</p>
         </section>
         <section>
           <h2>Research materials</h2>
-          <p>This page draws on the summer research abstract, the June and July 2024 lab updates, and the detection, matching, and transformation scripts in my Hopkins lab project folder. The figures are project materials from that work.</p>
+          <p>This page draws on the summer research abstract, the June and July 2024 lab updates, and the detection, matching, and transformation scripts in my Hopkins lab project folder. The figures are project materials from that work, except the finished wall view, which was added in December 2026.</p>
           <ul class="project-list">
             <li><a href="https://li.me.jhu.edu/">Terradynamics Lab at Johns Hopkins University</a></li>
             <li><a href="https://www.youtube.com/watch?v=nmrKMC4Fb5A">Source competition footage: IFSC World Championships Moscow 2021, opening ceremony and speed finals</a></li>
