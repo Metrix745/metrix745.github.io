@@ -59,6 +59,14 @@
           <h2 id="audio-sample-title">Listen to a generated audio sample</h2>
           <p>This stereo mixture was produced by the project's spatialization pipeline as an input for model evaluation. Use headphones to hear the spatial cues.</p>
           <figure class="project-figure">
+            <video class="project-video" controls playsinline preload="none" poster="../video/spatial-audio/three-sounds.jpg" aria-labelledby="mixture-video-label" aria-describedby="mixture-video-description">
+              <source src="../video/spatial-audio/three-sounds.mp4" type="video/mp4" />
+              Your browser does not support embedded video. <a href="../video/spatial-audio/three-sounds.mp4">Download the video</a>.
+            </video>
+            <figcaption id="mixture-video-label">Taking mixture 16 apart &middot; 38 seconds &middot; Has sound, best with headphones</figcaption>
+            <p id="mixture-video-description">The mixture plays first, then the fireworks, cat, and dog on their own, then the mixture again with each sound marked. The separate sounds are the original recordings placed in their directions, not output from the model.</p>
+          </figure>
+          <figure class="project-figure">
             <figcaption id="audio-sample-label">Generated test mixture 16 &middot; 5 seconds &middot; Stereo &middot; Left and right sources</figcaption>
             <audio class="project-audio" controls preload="metadata" aria-labelledby="audio-sample-label" aria-describedby="audio-sample-description">
               <source src="../audio/spatial-audio/mixture-16.wav" type="audio/wav" />
@@ -69,7 +77,7 @@
           </figure>
           <details class="project-audio-credits">
             <summary>Audio credits</summary>
-            <p>Recordings from ESC-50, curated by Karol J. Piczak, were spatialized using CIPIC HRIRs and mixed for this project. See the <a href="https://github.com/karolpiczak/ESC-50/blob/master/LICENSE">ESC-50 license and attributions</a>.</p>
+            <p>Recordings from ESC-50, curated by Karol J. Piczak, were spatialized using CIPIC HRIRs and mixed for this project. The video plays the same three recordings separately, with their volumes evened out. See the <a href="https://github.com/karolpiczak/ESC-50/blob/master/LICENSE">ESC-50 license and attributions</a>.</p>
             <ul class="project-list">
               <li>Fireworks: <a href="https://freesound.org/people/daveincamas/sounds/160614/">Fireworks July 4, 2012</a> by daveincamas (CC0).</li>
               <li>Cat: <a href="https://freesound.org/people/aminut/sounds/177614/">02 Cat Miauing</a> by aminut (CC0).</li>
