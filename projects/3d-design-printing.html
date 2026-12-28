@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="3D models designed by Nicholas Harrell in Autodesk Inventor, shown in an interactive 3D viewer." />
+    <title>3D Design and Printing | Nicholas Harrell</title>
+    <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/media.css" />
+    <link rel="stylesheet" href="../css/project.css" />
+    <link rel="stylesheet" href="../css/design-viewer.css" />
+  </head>
+  <body class="project-page">
+    <header class="project-header">
+      <div class="container">
+        <div class="header-nav">
+          <a href="../index.html#home" class="logo">N<span>.</span>Harrell</a>
+          <nav aria-label="Main navigation">
+            <ul class="project-nav">
+              <li><a href="../index.html#projects">Research</a></li>
+              <li><a href="../index.html#other-projects">Other Projects</a></li>
+              <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="container project-detail">
+      <a class="project-back" href="../index.html#other-projects">&larr; Back to other projects</a>
+      <article>
+        <p class="project-category">CAD &middot; 3D Printing</p>
+        <h1>3D Design and Printing</h1>
+        <p class="project-summary">Parts and furniture I have designed for my own space. Pick a design to turn it around and look at it up close.</p>
+        <!--
+          To add a design: put its STL file (millimeters, Z up) in models/, add a 480 x 360
+          picture to img/works/designs/, then copy one tab button and its matching panel below.
+          data-parts takes one or more files, each with an optional color, opacity,
+          and lines (how strongly the edges are drawn, 0 to 1).
+          data-view is the starting camera angle in degrees: around, then above.
+        -->
+        <section class="design-viewer" data-design-viewer aria-label="3D design viewer">
+          <div class="design-stage">
+            <canvas tabindex="0" role="img" aria-label="3D model"></canvas>
+            <p class="design-status" role="status" hidden></p>
+            <div class="design-controls">
+              <button type="button" data-view-action="out" aria-label="Zoom out">&minus;</button>
+              <button type="button" data-view-action="in" aria-label="Zoom in">+</button>
+              <button type="button" data-view-action="reset">Reset</button>
+            </div>
+          </div>
+          <p class="design-hint">Drag to rotate. Pinch to zoom, or click the model and scroll.</p>
+          <div class="design-tabs" role="tablist" aria-label="Designs">
+            <button class="design-tab" type="button" role="tab" id="tab-desk-v2" aria-controls="desk-v2" data-view="35,30"
+              data-parts='[{"file": "../models/desk-v2-frame.stl", "color": "#b4bcc2", "lines": 0.12}, {"file": "../models/desk-v2-panels.stl", "color": "#9cc3d8", "opacity": 0.3}, {"file": "../models/desk-v2-fillers.stl", "color": "#3a4043"}, {"file": "../models/desk-v2-stand-ins.stl", "color": "#8a98a3", "opacity": 0.25}]'>
+              <img src="../img/works/designs/desk-v2.png" alt="" width="480" height="360" />
+              Desk, version 2
+            </button>
+            <button class="design-tab" type="button" role="tab" id="tab-desk-v1" aria-controls="desk-v1" data-view="35,30"
+              data-parts='[{"file": "../models/desk-v1-frame.stl", "color": "#b4bcc2"}, {"file": "../models/desk-v1-top.stl", "color": "#9cc3d8", "opacity": 0.3}]'>
+              <img src="../img/works/designs/desk-v1.png" alt="" width="480" height="360" />
+              Desk, version 1
+            </button>
+            <button class="design-tab" type="button" role="tab" id="tab-desk-clip" aria-controls="desk-clip" data-view="-40,30"
+              data-parts='[{"file": "../models/desk-clip.stl"}]'>
+              <img src="../img/works/designs/desk-clip.png" alt="" width="480" height="360" />
+              Desk clip
+            </button>
+            <button class="design-tab" type="button" role="tab" id="tab-marker-holder" aria-controls="marker-holder" data-view="60,38"
+              data-parts='[{"file": "../models/marker-holder.stl"}]'>
+              <img src="../img/works/designs/marker-holder.png" alt="" width="480" height="360" />
+              Marker holder
+            </button>
+            <button class="design-tab" type="button" role="tab" id="tab-jewelry-arm" aria-controls="jewelry-arm" data-view="35,35"
+              data-parts='[{"file": "../models/jewelry-arm.stl"}]'>
+              <img src="../img/works/designs/jewelry-arm.png" alt="" width="480" height="360" />
+              Jewelry arm
+            </button>
+            <button class="design-tab" type="button" role="tab" id="tab-scrub-holder" aria-controls="scrub-holder" data-view="40,28"
+              data-parts='[{"file": "../models/scrub-holder.stl"}]'>
+              <img src="../img/works/designs/scrub-holder.png" alt="" width="480" height="360" />
+              Scrub holder
+            </button>
+            <button class="design-tab" type="button" role="tab" id="tab-soap-dispenser" aria-controls="soap-dispenser" data-view="35,22"
+              data-parts='[{"file": "../models/soap-dispenser.stl"}]'>
+              <img src="../img/works/designs/soap-dispenser.png" alt="" width="480" height="360" />
+              Soap dispenser
+            </button>
+          </div>
+          <div id="desk-v2" role="tabpanel" aria-labelledby="tab-desk-v2">
+            <h2>Desk frame, version 2</h2>
+            <p>A wider desk surface built from 20 mm aluminum T-slot extrusion. Thirteen lengths of extrusion make a center bay with a narrower wing on each side, and four 3 mm panels sit on top.</p>
+            <p>The see-through gray shapes stand in for a computer and a monitor mount. I included them when I ran a static stress analysis on the frame.</p>
+            <dl class="design-facts">
+              <div><dt>Designed</dt><dd>September 2025</dd></div>
+              <div><dt>Size</dt><dd>1850 &times; 795 &times; 23 mm</dd></div>
+            </dl>
+          </div>
+          <div id="desk-v1" role="tabpanel" aria-labelledby="tab-desk-v1">
+            <h2>Desk frame, version 1</h2>
+            <p>My first pass at the desk: a rectangular frame with rounded corners, two cross members, and a clear 3 mm top.</p>
+            <p>I ran a static stress analysis on this version too, then moved to standard T-slot extrusion for version 2.</p>
+            <dl class="design-facts">
+              <div><dt>Designed</dt><dd>September 2025</dd></div>
+              <div><dt>Size</dt><dd>1250 &times; 750 &times; 43 mm</dd></div>
+            </dl>
+          </div>
+          <div id="desk-clip" role="tabpanel" aria-labelledby="tab-desk-clip">
+            <h2>Desk clip</h2>
+            <p>A one-piece clip with a jaw that opens to 25.4 mm (1 inch) and an open ring with a 17.8 mm inside diameter.</p>
+            <p>The ring has a gap in its side, so something can be pushed in from the side instead of threaded through.</p>
+            <dl class="design-facts">
+              <div><dt>Designed</dt><dd>October 2025</dd></div>
+              <div><dt>Size</dt><dd>25.4 &times; 51 &times; 25.4 mm</dd></div>
+            </dl>
+          </div>
+          <div id="marker-holder" role="tabpanel" aria-labelledby="tab-marker-holder">
+            <h2>Marker holder</h2>
+            <p>A desktop holder with seven 18.5 mm holes, five 11 mm holes, and an open rectangular bin at one end.</p>
+            <p>The two hole sizes are staggered so that twelve markers and pens fit in a block 42 mm wide.</p>
+            <dl class="design-facts">
+              <div><dt>Designed</dt><dd>October 2025</dd></div>
+              <div><dt>Size</dt><dd>42 &times; 160 &times; 32 mm</dd></div>
+            </dl>
+          </div>
+          <div id="jewelry-arm" role="tabpanel" aria-labelledby="tab-jewelry-arm">
+            <h2>Jewelry arm</h2>
+            <p>A T-shaped arm for hanging jewelry, with a 150 mm crossbar on a 200 mm stem.</p>
+            <p>The whole part is 5 mm thick and flat on both sides.</p>
+            <dl class="design-facts">
+              <div><dt>Designed</dt><dd>October 2025</dd></div>
+              <div><dt>Size</dt><dd>200 &times; 150 &times; 5 mm</dd></div>
+            </dl>
+          </div>
+          <div id="scrub-holder" role="tabpanel" aria-labelledby="tab-scrub-holder">
+            <h2>Kitchen scrub holder</h2>
+            <p>A kitchen holder with a ring at one end, two prongs at the other, and a curved arm between them.</p>
+            <p>The ring is bored in two steps, 42 mm and 46 mm, to match the soap dispenser model: its body and rim fit inside with less than half a millimeter to spare.</p>
+            <dl class="design-facts">
+              <div><dt>Designed</dt><dd>September 2025</dd></div>
+              <div><dt>Size</dt><dd>121 &times; 56 &times; 60 mm</dd></div>
+            </dl>
+          </div>
+          <div id="soap-dispenser" role="tabpanel" aria-labelledby="tab-soap-dispenser">
+            <h2>Kitchen soap dispenser</h2>
+            <p>A round soap dispenser body, 41.6 mm across, with a rounded edge at one end and a wider 45.8 mm rim at the other.</p>
+            <p>I modeled it together with the scrub holder, which is sized to fit around it.</p>
+            <dl class="design-facts">
+              <div><dt>Designed</dt><dd>September 2025</dd></div>
+              <div><dt>Size</dt><dd>45.8 mm diameter &times; 53 mm</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section>
+          <h2>How I make them</h2>
+          <p>I model each part in Autodesk Inventor, where I can set exact dimensions, fit parts together in an assembly, and check how a frame holds up under load. For printing, I slice models in Cura and print them on a Creality Ender 3 V2.</p>
+        </section>
+        <div class="project-actions">
+          <a class="btn btn-white" href="../index.html#other-projects">Other projects</a>
+        </div>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="container footer-row footer-copyright">
+        <p>&copy; Nicholas Harrell</p>
+      </div>
+    </footer>
+    <script type="module" src="../js/design-viewer.js"></script>
+  </body>
+</html>

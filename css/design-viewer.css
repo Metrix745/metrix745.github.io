@@ -1,0 +1,169 @@
+/* 3D viewer on the 3D design and printing page. */
+.design-viewer {
+  margin: 3.5rem 0;
+}
+
+/* The stage needs JavaScript. Without it the pictures and text still show. */
+.design-stage,
+.design-hint {
+  display: none;
+}
+
+.is-ready .design-stage {
+  position: relative;
+  display: block;
+  height: 52rem;
+  max-height: 72vh;
+  min-height: 30rem;
+  background: var(--primary-bg-color) center / contain no-repeat;
+  border: 1px solid var(--gray-color-3);
+}
+
+.is-ready .design-hint {
+  display: block;
+  margin: 1rem 0 2rem;
+  color: var(--gray-text-color);
+  font-size: 1.3rem;
+}
+
+.design-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.design-stage canvas:active {
+  cursor: grabbing;
+}
+
+.design-stage canvas:focus-visible,
+.design-stage button:focus-visible,
+.design-tab:focus-visible {
+  outline: 3px solid var(--secondary-accent);
+  outline-offset: -3px;
+}
+
+.design-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: var(--gray-text-color);
+  text-align: center;
+  pointer-events: none;
+}
+
+.design-status[hidden] {
+  display: none;
+}
+
+.design-controls {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.design-controls button {
+  min-width: 4.4rem;
+  height: 4.4rem;
+  padding: 0 1.2rem;
+  color: var(--secondary-accent);
+  font: 600 1.4rem "Poppins", sans-serif;
+  background: var(--white-color);
+  border: 1px solid var(--gray-color-2);
+  cursor: pointer;
+}
+
+.design-controls button:hover {
+  color: var(--white-color);
+  background: var(--secondary-accent);
+}
+
+.no-webgl .design-controls,
+.no-webgl canvas {
+  display: none;
+}
+
+.design-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 1.2rem;
+}
+
+.design-tab {
+  padding: 0 0 1rem;
+  color: var(--main-text-color);
+  font: 500 1.3rem/1.4 "Poppins", sans-serif;
+  text-align: center;
+  background: var(--white-color);
+  border: 1px solid var(--gray-color-3);
+  cursor: pointer;
+}
+
+.design-tab img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  background: var(--primary-bg-color);
+}
+
+.design-tab:hover {
+  border-color: var(--alternate_secondary-accent);
+}
+
+.design-tab[aria-selected="true"] {
+  color: var(--secondary-accent);
+  font-weight: 600;
+  border-color: var(--secondary-accent);
+  box-shadow: inset 0 -4px 0 var(--secondary-accent);
+}
+
+.design-viewer [role="tabpanel"] {
+  margin-top: 3rem;
+}
+
+.design-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 4rem;
+  margin-top: 2rem;
+}
+
+.design-facts dt {
+  color: var(--gray-text-color);
+  font-size: 1.3rem;
+}
+
+.design-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .is-ready .design-stage {
+    height: 36rem;
+  }
+
+  .design-controls {
+    top: 1.2rem;
+    bottom: auto;
+  }
+
+  /* One swipeable row keeps the model and the picker on screen together. */
+  .design-tabs {
+    position: relative;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 12.5rem;
+    padding-bottom: 0.8rem;
+    overflow-x: auto;
+  }
+}
