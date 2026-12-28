@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#e6e6e6"/>
+  <g transform="translate(96 28) scale(.8)" fill="none" stroke="#5583a1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="380" y="90" width="200" height="290" rx="10"/>
+    <rect x="404" y="114" width="122" height="242" rx="4"/>
+    <circle cx="465" cy="182" r="40"/>
+    <circle cx="465" cy="182" r="8"/>
+    <path d="M424 262h82v34h-82zM424 326h60M553 124v.1M553 150v36M396 380v14M564 380v14"/>
+  </g>
+  <text x="480" y="70" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="28" fill="#565a5b">Photo to come</text>
+</svg>

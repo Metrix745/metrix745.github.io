@@ -250,3 +250,56 @@ ul.project-list li {
   line-height: 1.6;
   white-space: normal;
 }
+
+/* Computer building page */
+.build-cards {
+  margin: 3.5rem 0;
+}
+
+.build-cards .project-box,
+.build-cards .project-box a {
+  width: 100%;
+}
+
+.build-cards .project-box a {
+  display: block;
+}
+
+.build-cards .project-img {
+  display: block;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+}
+
+.build-detail {
+  scroll-margin-top: 2rem;
+}
+
+.build-parts {
+  min-width: 0;
+  margin-top: 2rem;
+}
+
+.build-parts th {
+  width: 35%;
+}
+
+/* Touch screens have no hover, so keep each computer's name visible. */
+@media (hover: none) {
+  .build-cards .project-mask {
+    height: auto;
+    top: auto;
+    bottom: 0;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .build-cards .project-mask .project-caption,
+  .build-cards .project-box:hover .project-caption,
+  .build-cards .project-box:focus-within .project-caption {
+    position: static;
+    padding: 1.2rem 2rem;
+    opacity: 1;
+  }
+}
