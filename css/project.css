@@ -272,6 +272,17 @@ ul.project-list li {
   object-fit: cover;
 }
 
+.build-cards .project-mask {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.build-cards .build-card-specs {
+  margin: 0.4rem 0;
+  font-size: 1.3rem;
+  text-transform: none;
+  letter-spacing: 0.05rem;
+}
+
 .build-detail {
   scroll-margin-top: 2rem;
 }
