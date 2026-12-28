@@ -190,11 +190,6 @@
 }
 
 @media (max-width: 720px) {
-  .experience-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 5rem;
-  }
-
   .projects-row {
     grid-template-columns: minmax(0, 1fr);
   }
