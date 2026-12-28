@@ -276,21 +276,100 @@ ul.project-list li {
   scroll-margin-top: 2rem;
 }
 
-.build-parts {
-  min-width: 0;
+.build-costs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
   margin-top: 2rem;
 }
 
-.build-parts th {
-  width: 35%;
+.build-costs div {
+  flex: 1 1 20rem;
+  padding: 1.6rem 2rem;
+  background: var(--primary-bg-color);
+  border: 1px solid var(--gray-color-3);
 }
 
-/* Touch screens have no hover, so keep each computer's name visible. */
+.build-costs dt {
+  color: var(--gray-text-color);
+  font-size: 1.4rem;
+}
+
+.build-costs dd {
+  margin: 0;
+  color: var(--secondary-accent);
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.build-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+  gap: 3rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+
+.build-drawing {
+  margin: 0;
+}
+
+.build-drawing img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.build-drawing figcaption {
+  margin-top: 1rem;
+  color: var(--gray-text-color);
+  font-size: 1.3rem;
+}
+
+.build-parts {
+  min-width: 0;
+}
+
+.build-parts th {
+  width: 42%;
+}
+
+.build-number {
+  display: inline-block;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-right: 1rem;
+  border: 2px solid var(--secondary-accent);
+  border-radius: 50%;
+  color: var(--secondary-accent);
+  font-size: 1.2rem;
+  line-height: 2rem;
+  text-align: center;
+}
+
+@media (max-width: 977px) {
+  .build-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .build-drawing {
+    max-width: 48rem;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+/* Touch screens have no hover, so keep each computer's name visible below its picture. */
 @media (hover: none) {
+  .build-cards .project-box {
+    max-height: none;
+  }
+
   .build-cards .project-mask {
+    position: static;
     height: auto;
-    top: auto;
-    bottom: 0;
+    background: var(--primary-accent);
     opacity: 1;
     visibility: visible;
   }
