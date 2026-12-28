@@ -256,6 +256,12 @@ ul.project-list li {
   margin: 3.5rem 0;
 }
 
+@media (min-width: 978px) {
+  .build-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .build-cards .project-box,
 .build-cards .project-box a {
   width: 100%;
