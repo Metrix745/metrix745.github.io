@@ -555,6 +555,96 @@ h5 {
   text-align: left;
 }
 
+/* Experience and education */
+.experience {
+  padding: 10rem 0;
+  background-color: var(--primary-bg-color);
+}
+
+.experience-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6rem;
+}
+
+.experience-heading {
+  margin-bottom: 2.4rem;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.2rem;
+  text-transform: uppercase;
+}
+
+.timeline + .experience-heading {
+  margin-top: 5rem;
+}
+
+.timeline {
+  border-left: 2px solid var(--gray-color-3);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 3.2rem 2.8rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: -0.7rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background-color: var(--secondary-accent);
+}
+
+.timeline-date {
+  margin-bottom: 0.4rem;
+  color: var(--secondary-accent);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.15rem;
+  line-height: 2rem;
+  text-transform: uppercase;
+}
+
+.timeline-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.timeline-org {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.timeline-descr {
+  margin-top: 0.4rem;
+  color: var(--gray-text-color);
+  font-size: 1.5rem;
+  line-height: 1.7;
+}
+
+.timeline-link {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: var(--secondary-accent);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.timeline-link:hover,
+.timeline-link:focus-visible {
+  text-decoration: underline;
+}
+
 /* Contact */
 .contact {
   padding: 10rem 0;
