@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 880 1010" width="880" height="1010" role="img" aria-label="Drawing of the 32GB Ryzen 7 build with numbered parts"><defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b4d6f"/><stop offset="1" stop-color="#0c1618"/></linearGradient>
 <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c262b"/><stop offset="1" stop-color="#10181b"/></linearGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f4"/><stop offset="1" stop-color="#d9e0e4"/></linearGradient>
 <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b565c"/><stop offset=".5" stop-color="#76838a"/><stop offset="1" stop-color="#4b565c"/></linearGradient>
 <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b454a"/><stop offset="1" stop-color="#20282c"/></linearGradient>
 <linearGradient id="rgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5d8f"/><stop offset=".3" stop-color="#b07cff"/><stop offset=".6" stop-color="#4fb4ff"/><stop offset="1" stop-color="#4ff0c0"/></linearGradient>
