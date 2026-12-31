@@ -34,19 +34,23 @@
         <p class="project-context">June&ndash;August 2023 &middot; Center for Real-time Distributed Sensing and Autonomy, UMBC &middot; Baltimore, Maryland</p>
         <section>
           <h2>Research overview</h2>
-          <p>AirDrop was a mobile collaborative robotics research project at UMBC. My contributions focused on helping a robot interpret its environment, plan a route suited to its capabilities, and navigate autonomously using onboard computing and sensor data.</p>
+          <p>AirDrop explores ground robots that are dropped from the air and then use an overhead view to find their way across rough ground. The idea is described in <a href="https://doi.org/10.1145/3572864.3580335">a 2023 paper by the project's researchers</a>. In summer 2023, one student team worked on landing the robot safely. I was on the navigation and sensing team, which worked on getting it from its landing spot to a target.</p>
         </section>
         <section>
           <h2>Understanding the terrain</h2>
-          <p>I used OpenCV and an image segmentation model to classify terrain for mobile robot path planning. Terrain information gives the planning system a way to account for differences in the surfaces a robot may encounter along a route.</p>
+          <p>A camera on a tower stood in for the aerial view. With OpenCV, the photo is flattened using markers at the corners of the course, then sliced into a grid. Each square is labeled as gravel, grass, or water by its main color. I also worked with an image segmentation model for classifying terrain.</p>
         </section>
         <section>
           <h2>Planning a route</h2>
-          <p>I developed a custom A* algorithm that adjusts to agent and environmental factors. The work connected the robot's perception of terrain with route selection, with the goal of making traversal more efficient while accounting for the conditions and capabilities relevant to the agent.</p>
+          <p>The planner is a weighted A* search over that grid. Each terrain has a cost, water is blocked, and every turn adds a penalty, so the robot gets a route with fewer corners to steer through. Changing the terrain costs changes the route, which lets the same map serve robots with different strengths. On our test course, one robot was sent along the grass while another was sent across the gravel.</p>
         </section>
         <section>
           <h2>Onboard navigation</h2>
-          <p>I employed a Raspberry Pi and an inertial measurement unit (IMU) for autonomous navigation using an Extended Kalman Filter. This added the state-estimation component needed to connect a planned route with the robot's estimated motion.</p>
+          <p>The robot is a small car run by a Raspberry Pi. It receives the route as a list of distances and turns, and uses an inertial measurement unit (IMU) with a compass to hold its heading. An Extended Kalman Filter combines the sensor readings to estimate the robot's motion.</p>
+          <figure class="project-figure">
+            <img src="../img/works/airdrop-robot.jpg" alt="Small robot car on a table with a Raspberry Pi on top and one large orange 3D-printed wheel with curved spring spokes" width="1020" height="574" loading="lazy" />
+            <figcaption>The robot car with a 3D-printed test wheel. Its spokes act as springs to absorb shock, and its treads help it move through gravel.</figcaption>
+          </figure>
         </section>
         <section>
           <h2>Research contribution</h2>
